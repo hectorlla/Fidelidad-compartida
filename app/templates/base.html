@@ -1,0 +1,58 @@
+{# Proyecto desarrollado como Trabajo de Fin de Grado en Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR). -#}
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Aplicación de fidelización</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+  </head>
+  <body>
+    <aside class="lateral">
+      <a class="identidad" href="{{ url_for('panel') }}"><span>fc</span> Fidelidad<br>compartida</a>
+      <nav aria-label="Navegación principal">
+        {# El menú muestra las opciones de la cuenta. Cada ruta comprueba también sus permisos. -#}
+        {% if current_user.is_authenticated %}
+          {% if 'CLIENTE' in current_user.roles %}
+            <p class="seccion-nav">MI CUENTA</p>
+            <a href="{{ url_for('cliente.resumen') }}" {% if request.endpoint == 'cliente.resumen' %}aria-current="page"{% endif %}>Resumen</a>
+            <a href="{{ url_for('cliente.grupo') }}" {% if request.endpoint == 'cliente.grupo' %}aria-current="page"{% endif %}>Mi grupo</a>
+            <a href="{{ url_for('cliente.invitaciones') }}" {% if request.endpoint == 'cliente.invitaciones' %}aria-current="page"{% endif %}>Invitaciones</a>
+            <a href="{{ url_for('cliente.historial') }}" {% if request.endpoint == 'cliente.historial' %}aria-current="page"{% endif %}>Historial</a>
+            <a href="{{ url_for('cliente.canje') }}" {% if request.endpoint == 'cliente.canje' %}aria-current="page"{% endif %}>Solicitar canje</a>
+          {% endif %}
+          {% if 'ADMIN' in current_user.roles %}
+            <p class="seccion-nav">ADMINISTRACIÓN</p>
+            <a href="{{ url_for('admin.programa') }}" {% if request.endpoint == 'admin.programa' %}aria-current="page"{% endif %}>Condiciones</a>
+          {% endif %}
+          {% if 'ESTACION' in current_user.roles %}
+            <p class="seccion-nav">ÁREA DE ESTACIÓN</p>
+            <a href="{{ url_for('estacion.operaciones') }}" {% if request.endpoint == 'estacion.operaciones' %}aria-current="page"{% endif %}>Operaciones</a>
+            <a href="{{ url_for('estacion.nuevo') }}" {% if request.endpoint == 'estacion.nuevo' %}aria-current="page"{% endif %}>Registrar repostaje</a>
+            <a href="{{ url_for('estacion.historial') }}" {% if request.endpoint == 'estacion.historial' %}aria-current="page"{% endif %}>Historial</a>
+          {% endif %}
+        {% endif %}
+      </nav>
+      <div class="cuenta-nav">
+        {% if current_user.is_authenticated %}
+          <p>{{ current_user.identificador }}</p>
+          <p class="rol-cuenta">{% if 'ADMIN' in current_user.roles %}Administrador del programa{% elif 'ESTACION' in current_user.roles %}Personal autorizado{% else %}Cuenta de cliente{% endif %}</p>
+          <form method="post" action="{{ url_for('acceso.salir') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit">Cerrar sesión →</button>
+          </form>
+        {% else %}<a href="{{ url_for('acceso.entrar') }}">Iniciar sesión</a>{% endif %}
+      </div>
+    </aside>
+    <div class="contenido">
+      <header class="cabecera">Programa de la estación
+        {% if current_user.is_authenticated %}<span class="etiqueta">{% if 'ADMIN' in current_user.roles %}Admin{% elif 'ESTACION' in current_user.roles %}Estación{% else %}Cliente{% endif %}</span>{% endif %}
+      </header>
+      <main>
+      {# Los avisos y el contenido de cada pantalla se colocan dentro del mismo marco. -#}
+      {% include 'mensajes.html' %}
+      {% block contenido %}{% endblock %}
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+{# Proyecto desarrollado como Trabajo de Fin de Grado en Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR). -#}
+{% extends 'base.html' %}
+{% block contenido %}
+  <h1>Configurar el programa</h1><p class="subtitulo">Configuración del programa propio de la estación.</p>
+  <section class="tarjeta"><h2>Regla de acumulación y niveles</h2>
+    {# El primer repostaje confirmado bloquea la configuración y oculta el formulario. -#}
+    {% if programa.bloqueado_en %}
+      <p class="aviso">Condiciones bloqueadas. Ya se ha confirmado el primer repostaje.</p>
+    {% else %}
+      <form method="post">
+        {{ formulario.hidden_tag() }}
+        {% if revision %}<h3>Revisar y publicar condiciones</h3><p>Comprueba estos valores antes de publicar.</p>{% endif %}
+        <div class="campo tasa">{{ formulario.tasa.label }}
+          {% if revision %}{{ formulario.tasa(readonly=true) }}{% else %}{{ formulario.tasa() }}{% endif %}
+          {% for mensaje in formulario.tasa.errors %}<p class="error" role="alert">{{ mensaje }}</p>{% endfor %}
+        </div>
+        <table class="tabla-niveles"><thead><tr><th>Puntos</th><th>Recompensa (€)</th><th>Recompensa acumulada</th></tr></thead><tbody>
+          {% for puntos, recompensa in [(formulario.umbral1, formulario.recompensa1), (formulario.umbral2, formulario.recompensa2), (formulario.umbral3, formulario.recompensa3)] %}
+            <tr><td>{{ puntos.label(class='solo-lectores') }}{% if revision %}{{ puntos(readonly=true) }}{% else %}{{ puntos() }}{% endif %}
+              {% for mensaje in puntos.errors %}<p class="error">{{ mensaje }}</p>{% endfor %}</td>
+              <td>{{ recompensa.label(class='solo-lectores') }}{% if revision %}{{ recompensa(readonly=true) }}{% else %}{{ recompensa() }}{% endif %}
+              {% for mensaje in recompensa.errors %}<p class="error">{{ mensaje }}</p>{% endfor %}</td>
+              <td>{% if acumuladas %}{{ acumuladas[loop.index0]|euros }}{% else %}Se calcula al revisar{% endif %}</td>
+            </tr>
+          {% endfor %}
+        </tbody></table>
+        {% if error %}<p class="aviso error" role="alert">{{ error }}</p>{% endif %}
+        <p class="aviso">La primera confirmación bloqueará las condiciones para todos los grupos. Este rol solo configura.</p>
+        {# La revisión permite comprobar los importes acumulados antes de publicar. -#}
+        {% if revision %}<button class="boton" name="accion" value="publicar">Publicar condiciones</button>
+          <a class="boton secundario" href="{{ url_for('admin.programa') }}">Corregir valores</a>
+        {% else %}<button class="boton" name="accion" value="revisar">Revisar condiciones</button>{% endif %}
+      </form>
+    {% endif %}
+  </section>
+  <section class="tarjeta"><h2>Condiciones vigentes</h2>
+    {% if programa.configuracion_actual_id %}<p>Versión {{ programa.version }} · {{ programa.puntos_por_euro }} {% if programa.puntos_por_euro == 1 %}punto{% else %}puntos{% endif %} por euro completo</p>
+      <table><thead><tr><th>Puntos</th><th>Recompensa adicional</th></tr></thead>
+        <tbody>{% for nivel in niveles %}<tr><td>{{ nivel.umbral_puntos }}</td><td>{{ nivel.recompensa_centimos|euros }}</td></tr>{% endfor %}</tbody></table>
+    {% else %}<p>Todavía no hay condiciones publicadas.</p>{% endif %}
+  </section>
+{% endblock %}

@@ -1,0 +1,34 @@
+{# Proyecto desarrollado como Trabajo de Fin de Grado en Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR). -#}
+{% extends 'base.html' %}
+{% block contenido %}
+  <h1>{% if confirmado %}Operación confirmada{% elif solicitud %}Confirmar canje y repostaje{% else %}Revisar repostaje{% endif %}</h1>
+  <p class="subtitulo">Ticket {{ preparado.referencia }} · {{ preparado.fecha_repostaje }}</p>
+  <section class="tarjeta"><h2>Datos de la operación</h2>
+    <table><thead><tr><th>Concepto</th><th>Importe</th></tr></thead><tbody>
+      <tr><td>Importe del repostaje</td><td>{{ preparado.total_centimos|euros }}</td></tr>
+      {% if confirmado %}
+        <tr><td>Descuento confirmado</td><td>{{ confirmado.descuento_centimos|euros }}</td></tr>
+        <tr><td>Puntos añadidos</td><td>{{ confirmado.puntos }}</td></tr>
+        <tr><td>Cuenta de estación responsable</td><td>{{ confirmado.confirmado_por }}</td></tr>
+      {% else %}
+        <tr><td>Saldo disponible antes de confirmar</td><td>{{ grupo.saldo_centimos|euros }}</td></tr>
+        {% if solicitud %}
+          <tr><td>Descuento solicitado · revisión {{ solicitud.revision }}</td><td>{{ solicitud.descuento_centimos|euros }}</td></tr>
+          <tr><td>Parte no promocional que genera puntos</td><td>{{ (preparado.total_centimos - solicitud.descuento_centimos)|euros }}</td></tr>
+        {% else %}<tr><td>Descuento solicitado</td><td>Sin canje</td></tr>{% endif %}
+      {% endif %}
+    </tbody></table>
+    {% if error %}<p class="aviso error" role="alert">{{ error }}</p>{% endif %}
+    {% if not confirmado %}
+      <p>La nueva recompensa no financia el descuento de este repostaje. Se comprobarán de nuevo los permisos y el saldo al confirmar.</p>
+      <form method="post">{{ formulario.hidden_tag() }}
+        {# Enviar la revisión que vio la estación permite detectar cambios en el descuento. -#}
+        {% if solicitud %}<input type="hidden" name="revision" value="{{ solicitud.revision }}">{% endif %}
+        <button class="boton" type="submit">{% if solicitud %}Confirmar canje{% else %}Confirmar repostaje{% endif %}</button>
+        <a class="boton secundario" href="{{ url_for('estacion.operaciones') }}">Volver</a>
+      </form>
+    {% else %}<p class="aviso">El repostaje, los movimientos y el descuento que correspondía quedaron guardados juntos. Repetirlo no generará otra operación.</p>
+      <a class="boton secundario" href="{{ url_for('estacion.historial') }}">Consultar historial</a>
+    {% endif %}
+  </section>
+{% endblock %}

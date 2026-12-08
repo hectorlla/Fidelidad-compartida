@@ -1,0 +1,13 @@
+{# Proyecto desarrollado como Trabajo de Fin de Grado en Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR). -#}
+{% extends 'base.html' %}
+{% block contenido %}
+  <h1>Mi grupo</h1>
+  <section class="tarjeta">
+    {# La pertenencia actual determina si se puede invitar a alguien o crear un grupo. -#}
+    {% if grupo %}<h2>{{ grupo.nombre }}</h2><p>Cada miembro accede con su propia cuenta.</p>
+      <table><thead><tr><th>Identificador</th><th>Participación</th></tr></thead>
+        <tbody>{% for miembro in miembros %}<tr><td>{{ miembro.identificador }}</td><td>Miembro</td></tr>{% endfor %}</tbody></table>
+      <a class="boton" href="{{ url_for('cliente.invitar') }}">Invitar a un cliente</a>
+    {% else %}<p>Todavía no perteneces a un grupo.</p><a class="boton" href="{{ url_for('cliente.nuevo_grupo') }}">Crear mi grupo</a>{% endif %}
+  </section>
+{% endblock %}

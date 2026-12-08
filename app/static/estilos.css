@@ -1,0 +1,96 @@
+/* Proyecto desarrollado como Trabajo de Fin de Grado en Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR). */
+@font-face {
+  font-family: Inter;
+  src: url('fuentes/InterVariable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+/* Colores compartidos por los formularios, las tarjetas y la navegación. */
+:root {
+  --fondo: #f4f7f7;
+  --texto: #192d32;
+  --secundario: #526a70;
+  --verde: #086c60;
+  --oscuro: #16383b;
+  --borde: #dce6e6;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--texto); background: var(--fondo); font-family: Inter, Arial, sans-serif; font-size: 16px; line-height: 1.45; }
+a { color: var(--verde); }
+button, input, select { font: inherit; }
+button, input[type=submit], a { cursor: pointer; }
+:focus-visible { outline: 3px solid #c57b00; outline-offset: 4px; }
+/* El acceso reserva una columna para la presentación y otra para el formulario. */
+.acceso { display: grid; grid-template-columns: 510px 1fr; min-height: 900px; }
+.presentacion { min-height: 900px; position: relative; background: var(--oscuro); color: white; padding: 47px 52px; }
+.marca { color: #8be0be; font-size: 40px; font-weight: 600; line-height: 58px; }
+.presentacion h1 { margin: 87px 0 0; font-size: 47px; line-height: 68px; font-weight: 600; }
+.lema { color: #c7dfda; font-size: 24px; line-height: 35px; margin-top: 34px; width: 390px; }
+.pasos { background: #284a4c; padding: 20px 24px; border-radius: 16px; margin-top: 104px; min-height: 194px; width: 386px; }
+.pasos h2 { color: #8be0be; font-size: 17px; margin: 0 0 18px; }
+.pasos p { font-size: 17px; line-height: 25px; }
+.pie { position: absolute; bottom: 44px; font-size: 12px; color: #a7c2c4; }
+.formulario-acceso { width: 530px; margin: 127px 0 70px 100px; }
+.formulario-acceso h2 { font-size: 33px; line-height: 48px; margin: 0; }
+.formulario-acceso > p { color: var(--secundario); margin-top: 12px; }
+.formulario-acceso form { margin-top: 48px; }
+.formulario-acceso .campo { margin-bottom: 31px; }
+.formulario-acceso .campo:last-of-type { margin-bottom: 40px; }
+.campo { margin-bottom: 26px; }
+label { display: block; font-size: 14px; line-height: 20px; font-weight: 500; margin-bottom: 8px; }
+input:not([type=hidden]):not([type=submit]), select { width: 100%; min-height: 48px; padding: 11px 14px; background: white; border: 1px solid var(--borde); border-radius: 8px; color: var(--texto); }
+.boton { display: inline-block; padding: 11px 18px; line-height: 22px; min-height: 46px; background: var(--verde); color: white; border: 1px solid var(--verde); border-radius: 8px; font-weight: 600; text-align: center; text-decoration: none; }
+.secundario { background: white; color: var(--verde); border-color: var(--borde); }
+.ancho { display: block; width: 100%; margin-top: 20px; }
+.ayuda { font-size: 13px; margin-top: 40px !important; }
+.aviso { padding: 14px 18px; border-radius: 8px; background: #e3f5ee; }
+.error { color: #9c3030; }
+.aviso.error { background: #fff0ed; }
+/* El menú permanece fijo durante el desplazamiento del contenido. */
+.lateral { position: fixed; inset: 0 auto 0 0; width: 228px; background: var(--oscuro); color: white; padding: 26px 14px; display: flex; flex-direction: column; }
+.identidad { position: relative; padding-left: 56px; color: white; text-decoration: none; font-weight: 600; font-size: 17px; }
+.identidad span { position: absolute; left: 10px; top: 3px; background: #8be0be; color: var(--oscuro); padding: 3px 6px; border-radius: 10px; font-size: 19px; }
+.lateral nav { margin-top: 32px; }
+.lateral nav a { display: block; color: white; padding: 12px 15px; border-radius: 8px; margin: 8px 0; font-size: 14px; text-decoration: none; }
+.lateral nav a:hover { background: #2c5051; }
+.seccion-nav { color: #a7c2c4; font-size: 11px; margin: 0 10px 24px; }
+.cuenta-nav { margin: auto 10px 23px; padding-top: 20px; border-top: 1px solid #416164; overflow-wrap: anywhere; }
+.cuenta-nav p { font-size: 15px; line-height: 22px; margin: 0; }
+.cuenta-nav .rol-cuenta { color: #b7cccd; font-size: 12px; line-height: 17px; margin-top: 6px; }
+.cuenta-nav button { color: #d7e8e5; background: transparent; border: 0; margin-top: 30px; padding: 0; font-size: 14px; line-height: 20px; }
+/* El margen coincide con el ancho del menú para que este no tape el contenido. */
+.contenido { margin-left: 228px; }
+.cabecera { height: 77px; background: white; padding: 25px 44px 25px 40px; color: var(--secundario); font-size: 15px; display: flex; justify-content: space-between; }
+.etiqueta { border-radius: 14px; background: #e6f4ef; color: var(--verde); padding: 4px 12px; font-size: 12px; min-width: 112px; text-align: left; }
+.contenido main { padding: 37px 40px 50px; max-width: 1008px; }
+.contenido h1 { font-size: 30px; line-height: 44px; margin: 0; }
+.subtitulo { color: var(--secundario); font-size: 15px; margin: 8px 0 36px; }
+.tarjeta { background: white; border: 1px solid var(--borde); border-radius: 14px; padding: 24px; margin: 0 0 24px; }
+.tarjeta h2 { font-size: 20px; margin: 0 0 24px; }
+.columnas { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.dato { min-height: 164px; }
+.dato p { margin: 0 0 10px; color: var(--secundario); font-size: 15px; }
+.dato p:last-child { margin: 12px 0 0; font-size: 13px; }
+.dato strong { font-size: 38px; font-weight: 600; }
+.saldo { background: var(--verde); color: white; }
+.saldo p { color: #dcf3ec; }
+table { width: 100%; border-collapse: collapse; margin: 20px 0 30px; font-size: 14px; }
+th { background: var(--fondo); text-align: left; color: var(--secundario); font-size: 12px; }
+th, td { padding: 15px 12px; border-bottom: 1px solid var(--borde); overflow-wrap: anywhere; }
+.rejilla-formulario { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+.tarjeta article + article { border-top: 1px solid var(--borde); margin-top: 24px; padding-top: 24px; }
+.canje { grid-template-columns: 1.65fr 1fr; }
+.importe { color: var(--verde); font-size: 31px; font-weight: 600; }
+/* El desplazamiento horizontal de las tablas queda dentro de su contenedor. */
+.tabla-scroll { overflow-x: auto; }
+.tasa { max-width: 400px; }
+.tabla-niveles td { padding: 6px 12px; }
+/* Las etiquetas de los campos compactos siguen disponibles para lectores de pantalla. */
+.solo-lectores { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.tabla-historial { table-layout: fixed; font-size: 12px; }
+.tabla-historial th, .tabla-historial td { padding: 12px 8px; }
+.tabla-historial th:nth-child(4) { width: 22%; }
+
+.lateral nav a[aria-current=page] { background: #2c5051; font-weight: 600; }
+.contenido h1, .tarjeta h2, .formulario-acceso h2, .pasos h2, th { font-weight: 600; }

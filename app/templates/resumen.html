@@ -1,0 +1,39 @@
+{# Proyecto desarrollado como Trabajo de Fin de Grado en Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR). -#}
+{% extends 'base.html' %}
+{% block contenido %}
+  {% if grupo %}
+    <h1>El resumen de tu grupo</h1>
+    <p class="subtitulo">{{ grupo.nombre }} · {{ miembros|length }} miembros</p>
+    {# Los puntos indican el progreso hacia la recompensa. El saldo se usa para los descuentos. -#}
+    <div class="columnas">
+      <section class="tarjeta dato"><p>Puntos acumulados</p><strong>{{ grupo.puntos|puntos }}</strong>
+        {% if siguiente %}<p>Faltan {{ (siguiente.umbral_puntos - grupo.puntos)|puntos }} puntos para recibir {{ siguiente.recompensa_centimos|euros }} adicionales.</p>
+        {% elif programa.configuracion_actual_id %}<p>Promoción completada. El progreso no se reinicia.</p>
+        {% else %}<p>Las condiciones todavía no se han publicado.</p>{% endif %}
+      </section>
+      <section class="tarjeta dato saldo"><p>Saldo promocional</p><strong>{{ grupo.saldo_centimos|euros }}</strong><p>Disponible para solicitar descuentos en repostajes.</p></section>
+    </div>
+    <section class="tarjeta"><h2>Tus próximas acciones</h2>
+      <a class="boton secundario" href="{{ url_for('cliente.grupo') }}">Ver mi grupo</a>
+      <a class="boton secundario" href="{{ url_for('cliente.invitaciones') }}">Ver invitaciones</a>
+      <a class="boton secundario" href="{{ url_for('cliente.historial') }}">Consultar historial</a>
+      <a class="boton" href="{{ url_for('cliente.canje') }}">Solicitar canje</a>
+    </section>
+    <section class="tarjeta"><h2>Condiciones del programa</h2>
+      {% if programa.configuracion_actual_id %}
+        <p>{{ programa.puntos_por_euro }} {% if programa.puntos_por_euro == 1 %}punto{% else %}puntos{% endif %} por euro completo de la parte no promocional.</p>
+        <table><thead><tr><th>Puntos</th><th>Recompensa adicional</th></tr></thead>
+          <tbody>{% for nivel in niveles %}<tr><td>{{ nivel.umbral_puntos|puntos }}</td><td>{{ nivel.recompensa_centimos|euros }}</td></tr>{% endfor %}</tbody></table>
+        <p>Cada nivel se concede una vez, sin gastar puntos. La promoción termina en el último nivel.</p>
+      {% else %}<p>Las condiciones todavía no se han publicado.</p>{% endif %}
+    </section>
+  {% else %}
+    <h1>Empieza a compartir ventajas</h1><p class="subtitulo">Todavía no perteneces a un grupo. Tú eliges cómo participar.</p>
+    <section class="tarjeta"><h2>Tu cuenta ya está lista</h2><h3>Puedes empezar por tu cuenta</h3>
+      <p>Crea un grupo de una persona y acumula con las mismas condiciones. Después podrás invitar a otras cuentas.</p>
+      <a class="boton" href="{{ url_for('cliente.nuevo_grupo') }}">Crear mi grupo</a>
+      <a class="boton secundario" href="{{ url_for('cliente.invitaciones') }}">Ver invitaciones</a>
+      <p class="aviso">Un único grupo activo. Cada persona conserva su identificador y contraseña.</p>
+    </section>
+  {% endif %}
+{% endblock %}

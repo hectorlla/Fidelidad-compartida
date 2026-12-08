@@ -1,0 +1,8 @@
+{# Proyecto desarrollado como Trabajo de Fin de Grado en Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR). -#}
+{% extends 'base.html' %}
+{% block contenido %}
+  {# El servidor proporciona un título y un mensaje adecuados para la página de error común. -#}
+  <h1>{{ titulo }}</h1><section class="tarjeta"><p class="aviso error" role="alert">{{ mensaje }}</p>
+    <a class="boton secundario" href="{{ url_for('panel') }}">Volver</a>
+  </section>
+{% endblock %}

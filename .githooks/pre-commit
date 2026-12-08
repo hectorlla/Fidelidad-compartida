@@ -1,0 +1,10 @@
+#!/bin/sh
+# Proyecto desarrollado como Trabajo de Fin de Grado en Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR).
+if [ -x .venv/Scripts/python.exe ]; then
+    exec .venv/Scripts/python.exe verificar.py
+fi
+if [ -x .venv/bin/python ]; then
+    exec .venv/bin/python verificar.py
+fi
+echo "Preparar el entorno virtual antes de comprobar el commit."
+exit 1

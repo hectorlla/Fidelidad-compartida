@@ -1,0 +1,26 @@
+{# Proyecto desarrollado como Trabajo de Fin de Grado en Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR). -#}
+{% extends 'base.html' %}
+{% block contenido %}
+  <h1>{{ titulo }}</h1><p class="subtitulo">Aportaciones, recompensas y descuentos ya confirmados.</p>
+  <section class="tarjeta"><h2>Movimientos confirmados</h2>
+    {# Cada fila agrupa los movimientos confirmados de un repostaje y muestra sus saldos anterior y posterior. -#}
+    {% if movimientos %}<div class="tabla-scroll"><table class="tabla-historial"><thead><tr><th>Fecha</th><th>Cliente</th><th>Referencia</th><th>Operación confirmada</th><th>Puntos antes</th><th>Puntos después</th><th>Saldo antes</th><th>Saldo después</th></tr></thead>
+      <tbody>{% for fila in movimientos %}<tr><td>{{ fila.fecha_repostaje }}</td><td>{{ fila.identificador }}</td><td>{{ fila.referencia }}</td>
+        <td>Repostaje de {{ fila.total_centimos|euros }}<br>+{{ fila.delta_puntos }} puntos
+          {% if fila.descuento_centimos %}<br>Descuento {{ fila.descuento_centimos|euros }}{% endif %}
+          {% if fila.recompensa_centimos %}<br>Recompensa +{{ fila.recompensa_centimos|euros }}{% endif %}</td>
+        <td>{{ fila.puntos_antes }}</td><td>{{ fila.puntos_despues }}</td><td>{{ fila.saldo_antes|euros }}</td><td>{{ fila.saldo_despues|euros }}</td></tr>{% endfor %}</tbody></table></div>
+      <p class="ayuda">Del más reciente al más antiguo. Cada fila reúne el repostaje y sus movimientos confirmados.</p>
+      <details><summary>Origen de los cálculos</summary>
+        <ul>{% for fila in movimientos %}<li>{{ fila.referencia }} · grupo {{ fila.grupo_id }} · configuración {{ fila.configuracion_id }} · estación {{ fila.confirmado_por }} · {{ fila.puntos_antes }} → {{ fila.puntos_despues }} puntos</li>{% endfor %}</ul>
+      </details>
+    {% else %}<p>El historial está vacío. Todavía no hay movimientos confirmados.</p>{% endif %}
+  </section>
+  {# Las solicitudes personales solo aparecen en la vista del cliente. -#}
+  {% if 'CLIENTE' in current_user.roles %}<section class="tarjeta"><h2>Mis solicitudes de canje</h2>
+    <table><thead><tr><th>Ticket</th><th>Descuento solicitado</th><th>Estado</th><th>Acción</th></tr></thead>
+      <tbody>{% for fila in solicitudes %}<tr><td>{{ fila.referencia }}</td><td>{{ fila.descuento_centimos|euros }}</td><td>{{ fila.estado }}</td>
+        <td>{% if fila.estado == 'PENDIENTE' %}<a href="{{ url_for('cliente.corregir', solicitud_id=fila.id) }}">Corregir descuento</a>{% else %}Confirmada{% endif %}</td></tr>
+      {% else %}<tr><td colspan="4">No tienes solicitudes.</td></tr>{% endfor %}</tbody></table>
+  </section>{% endif %}
+{% endblock %}

@@ -1,0 +1,5 @@
+{# Proyecto desarrollado como Trabajo de Fin de Grado en Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR). -#}
+{# La categoría del aviso se usa como clase para distinguir el resultado de cada acción. -#}
+{% for categoria, mensaje in get_flashed_messages(with_categories=true) %}
+  <p class="aviso {{ categoria }}" role="status">{{ mensaje }}</p>
+{% endfor %}

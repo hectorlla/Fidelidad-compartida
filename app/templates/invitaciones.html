@@ -1,0 +1,19 @@
+{# Proyecto desarrollado como Trabajo de Fin de Grado en Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR). -#}
+{% extends 'base.html' %}
+{% block contenido %}
+  <h1>Invitaciones recibidas</h1><p class="subtitulo">Tú decides si quieres incorporarte a un grupo.</p>
+  <section class="tarjeta">
+    {% for invitacion in invitaciones %}
+      <article><h2>{{ invitacion.nombre }}</h2><p>{{ invitacion.estado }}</p>
+        <p>Solo puedes aceptar una invitación pendiente para tu cuenta si no tienes grupo. No se trasladan puntos ni saldo.</p>
+        {# Tras la aceptación queda visible el estado, sin volver a ofrecer el formulario. -#}
+        {% if invitacion.estado == 'PENDIENTE' %}
+          <form method="post" action="{{ url_for('cliente.aceptar', invitacion_id=invitacion.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button class="boton" type="submit">Aceptar invitación</button>
+          </form>
+        {% endif %}
+      </article>
+    {% else %}<p>No tienes invitaciones.</p>{% endfor %}
+  </section>
+{% endblock %}

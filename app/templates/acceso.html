@@ -1,0 +1,44 @@
+{# Proyecto desarrollado como Trabajo de Fin de Grado en Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR). -#}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fidelidad compartida · Acceso</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body class="acceso">
+  <aside class="presentacion">
+    <div class="marca">fc</div>
+    <h1>Fidelidad<br>compartida</h1>
+    <p class="lema">Cada persona, su cuenta.<br>Las ventajas, en común.</p>
+    <section class="pasos"><h2>Así funciona</h2>
+      <p>01&nbsp; Forma tu grupo<br>02&nbsp; Acumula con tus repostajes<br>03&nbsp; Usa el saldo cuando lo necesites</p>
+    </section>
+    <p class="pie">Programa propio de una estación de servicio</p>
+  </aside>
+  <main class="formulario-acceso">
+    {# El acceso y el registro comparten plantilla. La ruta decide qué formulario se presenta. -#}
+    {% if registro %}<h2>Crea tu cuenta</h2><p>Tendrás tu propio acceso aunque compartas grupo.</p>
+    {% else %}<h2>Accede a tu cuenta</h2><p>Consulta tu grupo y las ventajas disponibles.</p>{% endif %}
+    {% include 'mensajes.html' %}
+    <form method="post">
+      {{ formulario.hidden_tag() }}
+      <div class="campo">{{ formulario.identificador.label }}{{ formulario.identificador(autocomplete='username') }}
+        {% for mensaje in formulario.identificador.errors %}<p class="error">{{ mensaje }}</p>{% endfor %}
+      </div>
+      <div class="campo">{{ formulario.password.label }}
+        {% if registro %}{{ formulario.password(autocomplete='new-password') }}
+        {% else %}{{ formulario.password(autocomplete='current-password') }}{% endif %}
+        {% for mensaje in formulario.password.errors %}<p class="error">{{ mensaje }}</p>{% endfor %}
+      </div>
+      {% if error %}<p class="aviso error" role="alert">{{ error }}</p>{% endif %}
+      {{ formulario.enviar(class='boton ancho') }}
+    </form>
+    {% if registro %}<a class="boton secundario ancho" href="{{ url_for('acceso.entrar') }}">Ya tengo cuenta</a>
+      <p class="ayuda">El registro crea una cuenta de cliente.</p>
+    {% else %}<a class="boton secundario ancho" href="{{ url_for('acceso.registro') }}">Crear una cuenta</a>
+      <p class="ayuda">Los roles de estación y administración utilizan cuentas asignadas.</p>{% endif %}
+  </main>
+</body>
+</html>

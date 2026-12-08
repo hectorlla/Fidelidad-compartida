@@ -1,0 +1,19 @@
+{# Proyecto desarrollado como Trabajo de Fin de Grado en Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR). -#}
+{% extends 'base.html' %}
+{% block contenido %}
+  <h1>Operaciones de la estación</h1><p class="subtitulo">Registra repostajes y confirma los descuentos solicitados.</p>
+  <div class="columnas">
+    <section class="tarjeta dato"><p>Solicitudes pendientes</p><strong>{{ pendientes }}</strong><p>Pendientes de comprobar el saldo al confirmar.</p></section>
+    <section class="tarjeta"><h2>Registrar una nueva operación</h2><p>Prepara un ticket para revisarlo antes de confirmar.</p><a class="boton ancho" href="{{ url_for('estacion.nuevo') }}">Registrar repostaje</a></section>
+  </div>
+  <section class="tarjeta"><h2>Repostajes preparados y confirmados</h2>
+    <div class="tabla-scroll"><table><thead><tr><th>Cliente</th><th>Referencia</th><th>Importe</th><th>Descuento solicitado</th><th>Estado</th><th>Acción</th></tr></thead>
+      <tbody>{% for fila in preparados %}<tr><td>{{ fila.identificador }}</td><td>{{ fila.referencia }}</td><td>{{ fila.total_centimos|euros }}</td>
+        <td>{% if fila.descuento_centimos %}{{ fila.descuento_centimos|euros }}{% else %}Sin canje{% endif %}</td>
+        {# La confirmación tiene prioridad al mostrar el estado del ticket. -#}
+        <td>{% if fila.confirmado %}Confirmado{% elif fila.estado %}Solicitud pendiente{% else %}Preparado{% endif %}</td>
+        <td><a href="{{ url_for('estacion.revisar', preparado_id=fila.id) }}">Revisar operación</a></td></tr>
+      {% else %}<tr><td colspan="6">No hay repostajes.</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{# Proyecto desarrollado como Trabajo de Fin de Grado en Ingeniería Informática de la Universidad Internacional de La Rioja (UNIR). -#}
+{% extends 'base.html' %}
+{% block contenido %}
+  <h1>{{ titulo }}</h1>
+  <p class="subtitulo">{{ texto }}</p>
+  <section class="tarjeta">
+    <form method="post">
+      {# Los campos ocultos se añaden una vez. El bucle presenta solo los campos visibles. -#}
+      {{ formulario.hidden_tag() }}
+      {% for campo in formulario %}
+        {% if campo.type not in ['CSRFTokenField', 'HiddenField', 'SubmitField'] %}
+          <div class="campo">{{ campo.label }}{{ campo() }}
+            {% for mensaje in campo.errors %}<p class="error" role="alert">{{ mensaje }}</p>{% endfor %}
+          </div>
+        {% endif %}
+      {% endfor %}
+      {% if error %}<p class="aviso error" role="alert">{{ error }}</p>{% endif %}
+      <button class="boton" type="submit">{{ accion }}</button>
+      <a class="boton secundario" href="{{ url_for('panel') }}">Volver</a>
+    </form>
+  </section>
+{% endblock %}
